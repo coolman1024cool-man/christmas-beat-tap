@@ -78,7 +78,30 @@ export class RhythmAudioEngine {
     const leadInSeconds = song.leadInBeats * this.getBeatDuration();
     this.songStartAudioTime = this.ctx.currentTime + leadInSeconds;
 
+    // 排程前奏預備拍（4、3、2、1 節拍提示音，讓玩家知道何時開始）
+    const beatDur = this.getBeatDuration();
+    for (let i = 0; i < song.leadInBeats; i++) {
+      const clickTime = this.ctx.currentTime + i * beatDur;
+      const isLastCountIn = i === song.leadInBeats - 1;
+      this._playCountInClick(clickTime, isLastCountIn);
+    }
+
     this.scheduleTimer = setInterval(() => this._scheduler(), 25);
+  }
+
+  _playCountInClick(time, isAccent) {
+    if (!this.ctx) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(isAccent ? 987.77 : 659.25, time);
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.linearRampToValueAtTime(isAccent ? 0.28 : 0.18, time + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.08);
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+    osc.start(time);
+    osc.stop(time + 0.09);
   }
 
   pause() {

@@ -172,10 +172,12 @@ body {
 .card {
   width: 100%;
   max-width: 420px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
-  padding: 22px 18px;
+  padding: 20px 16px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
   text-align: center;
 }
@@ -219,6 +221,80 @@ h2 {
   line-height: 1.55;
   color: #cbd5e1;
   margin-bottom: 16px;
+}
+
+/* 入口難度與軌道選擇器 */
+.menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.option-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding-left: 2px;
+}
+
+.segmented-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.segmented-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.seg-btn:active {
+  transform: scale(0.96);
+}
+
+.seg-btn.active {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: #fbbf24;
+  color: #fef08a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+}
+
+.seg-title {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.seg-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.seg-btn.active .seg-sub {
+  color: #fde68a;
 }
 
 /* 歌曲選單 */

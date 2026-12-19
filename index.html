@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b132b" />
   <title>聖誕節奏方塊 | Christmas Beat Tap</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -47,7 +50,37 @@
       <div class="card menu-card">
         <div class="festive-tag">🎄 公共領域聖誕特別版</div>
         <h1>聖誕節奏方塊</h1>
-        <p class="subtitle">踩準節拍點擊方塊累積積分！每關挑戰完畢過關後，同首歌將<strong>加速但不變調</strong>進入下一關。</p>
+        <p class="subtitle">踩準節拍點擊方塊累積積分！每關過關後，同首歌將<strong>加速但不變調</strong>進入下一關。</p>
+
+        <!-- 年齡難度與軌道數選擇 -->
+        <div class="menu-options">
+          <div class="option-group">
+            <span class="option-label">年齡／難度分級</span>
+            <div class="segmented-grid cols-3" id="difficulty-selector">
+              <button type="button" class="seg-btn" data-difficulty="kids_3_5">
+                <span class="seg-title">🐣 3–5 歲</span>
+                <span class="seg-sub">初級・點方塊</span>
+              </button>
+              <button type="button" class="seg-btn" data-difficulty="kids_5_8">
+                <span class="seg-title">🌟 5–8 歲</span>
+                <span class="seg-sub">中級・大塊好按</span>
+              </button>
+              <button type="button" class="seg-btn active" data-difficulty="adult">
+                <span class="seg-title">🔥 成人</span>
+                <span class="seg-sub">進階・精準節拍</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">軌道（頻道）數量</span>
+            <div class="segmented-grid cols-3" id="lane-selector">
+              <button type="button" class="seg-btn" data-lanes="2">2 軌道</button>
+              <button type="button" class="seg-btn" data-lanes="3">3 軌道</button>
+              <button type="button" class="seg-btn active" data-lanes="4">4 軌道</button>
+            </div>
+          </div>
+        </div>
 
         <div class="song-list" id="song-list">
           <!-- 由 JS 動態填入歌曲卡片 -->
@@ -58,7 +91,7 @@
           <input id="offset-slider" type="range" min="-150" max="150" step="10" value="0" />
         </div>
 
-        <p class="hint-text">支援手機多指觸控（也可使用電腦鍵盤 D / F / J / K 鍵測試）</p>
+        <p class="hint-text" id="hint-keys">支援手機多指觸控（電腦鍵盤：D / F / J / K）</p>
       </div>
     </section>
 
@@ -110,5 +143,12 @@
   </div>
 
   <script type="module" src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
