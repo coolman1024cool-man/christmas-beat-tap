@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b132b" />
+  <title>聖誕節奏方塊 | Christmas Beat Tap</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 頂部 HUD 狀態列（遊戲中顯示） -->
+    <header id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-badge">
+          <span class="label">關卡</span>
+          <span id="hud-stage" class="value">第 1 關</span>
+        </div>
+        <div class="hud-badge speed-badge">
+          <span class="label">速度 (原音調)</span>
+          <span id="hud-speed" class="value">1.00x</span>
+        </div>
+        <div class="hud-score-box">
+          <span class="label">積分 / 過關目標</span>
+          <span class="value"><span id="hud-score">0</span> <small>/ <span id="hud-target">1000</span></small></span>
+        </div>
+        <button id="btn-pause" class="icon-btn" aria-label="暫停">⏸</button>
+      </div>
+      <!-- 過關積分進度條 + 歌曲進度條 -->
+      <div class="progress-bars">
+        <div class="bar-wrap" title="過關積分進度">
+          <div id="score-progress" class="bar-fill score-fill"></div>
+        </div>
+        <div class="bar-wrap song-bar" title="歌曲進度">
+          <div id="song-progress" class="bar-fill song-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 遊戲主畫布 -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 主選單覆蓋層 -->
+    <section id="screen-menu" class="overlay">
+      <div class="card menu-card">
+        <div class="festive-tag">🎄 公共領域聖誕特別版</div>
+        <h1>聖誕節奏方塊</h1>
+        <p class="subtitle">踩準節拍點擊方塊累積積分！每關挑戰完畢過關後，同首歌將<strong>加速但不變調</strong>進入下一關。</p>
+
+        <div class="song-list" id="song-list">
+          <!-- 由 JS 動態填入歌曲卡片 -->
+        </div>
+
+        <div class="settings-row">
+          <label for="offset-slider">藍牙耳機節奏微調：<span id="offset-value">0 ms</span></label>
+          <input id="offset-slider" type="range" min="-150" max="150" step="10" value="0" />
+        </div>
+
+        <p class="hint-text">支援手機多指觸控（也可使用電腦鍵盤 D / F / J / K 鍵測試）</p>
+      </div>
+    </section>
+
+    <!-- 過關 / 失敗結算覆蓋層 -->
+    <section id="screen-result" class="overlay hidden">
+      <div class="card result-card">
+        <div id="result-badge" class="festive-tag">✨ 關卡通過</div>
+        <h2 id="result-title">恭喜過關！</h2>
+        <p id="result-desc" class="subtitle"></p>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">本關積分</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">過關門檻</span>
+            <span id="stat-target" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">最高連擊</span>
+            <span id="stat-combo" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">準確率</span>
+            <span id="stat-acc" class="stat-value">0%</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btn-next-stage" class="btn btn-primary">挑戰下一關 (1.20x 加速)</button>
+          <button id="btn-retry-stage" class="btn btn-secondary">重新挑戰本關</button>
+          <button id="btn-back-menu" class="btn btn-ghost">返回選曲</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 暫停覆蓋層 -->
+    <section id="screen-pause" class="overlay hidden">
+      <div class="card pause-card">
+        <h2>遊戲暫停</h2>
+        <div class="action-buttons">
+          <button id="btn-resume" class="btn btn-primary">繼續遊戲</button>
+          <button id="btn-pause-retry" class="btn btn-secondary">重新開始本關</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">返回選曲</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
